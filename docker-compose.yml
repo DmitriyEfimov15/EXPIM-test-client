@@ -1,0 +1,26 @@
+name: expim-frontend-prod
+services:
+  web:
+    image: ${IMAGE:?IMAGE required}
+    restart: unless-stopped
+    labels:
+      project: expim
+      env: prod
+    healthcheck:
+      interval: 5s
+      timeout: 4s
+      retries: 10
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+    ports:
+      - "127.0.0.1:18180:80"
+    networks:
+      app: {}
+      edge:
+        aliases: [expim-web-prod]
+networks:
+  edge:
+    external: true
+    name: edge
+  app:
+    external: true
+    name: expim-prod

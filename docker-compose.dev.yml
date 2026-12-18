@@ -1,0 +1,26 @@
+name: expim-frontend-dev
+services:
+  web:
+    image: ${IMAGE:?IMAGE required}
+    restart: unless-stopped
+    labels:
+      project: expim
+      env: dev
+    healthcheck:
+      interval: 5s
+      timeout: 4s
+      retries: 10
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/"]
+    ports:
+      - "127.0.0.1:18181:80"
+    networks:
+      app: {}
+      edge:
+        aliases: [expim-web-dev]
+networks:
+  edge:
+    external: true
+    name: edge-dev
+  app:
+    external: true
+    name: expim-dev
